@@ -1149,7 +1149,7 @@ class MinimalProgramSerializerTests(TestCase):
             'banner_image': image_field.to_representation(program.banner_image),
             'hidden': program.hidden,
             'courses': MinimalProgramCourseSerializer(
-                sorted(program.courses.all(), key=lambda course: course.title.casefold()),
+                sorted(program.courses.all(), key=lambda course: (course.title or '').casefold()),
                 many=True,
                 context={
                     'request': request,
