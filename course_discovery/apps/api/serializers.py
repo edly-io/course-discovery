@@ -2103,7 +2103,7 @@ class MinimalProgramSerializer(TaggitSerializer, FlexFieldsSerializerMixin, Base
         if program.order_courses_by_start_date:
             courses = self.sort_courses(program, course_runs)
         else:
-            courses = sorted(program.courses.all(), key=lambda course: course.title.casefold())
+            courses = sorted(program.courses.all(), key=lambda course: (course.title or '').casefold())
 
         course_serializer = MinimalProgramCourseSerializer(
             courses,
