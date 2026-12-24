@@ -2,37 +2,6 @@ from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.translation import gettext as _
-from drf_yasg.renderers import OpenAPIRenderer, SwaggerUIRenderer
-from rest_framework.permissions import AllowAny
-from rest_framework.renderers import CoreJSONRenderer
-from rest_framework.response import Response
-from rest_framework.schemas import SchemaGenerator
-from rest_framework.views import APIView
-
-
-class SwaggerSchemaView(APIView):
-    permission_classes = [AllowAny]
-    renderer_classes = [
-        CoreJSONRenderer,
-        OpenAPIRenderer,
-        SwaggerUIRenderer,
-    ]
-
-    exclude_from_schema = True
-
-    def get(self, request):
-        generator = SchemaGenerator(title='Discovery API')
-        schema = generator.get_schema(request=request)
-        if not schema:
-            # get_schema() uses the same permissions check as the API endpoints.
-            # If we don't get a schema document back, it means the user is not
-            # authenticated or doesn't have permission to access the API.
-            # api_docs_permission_denied_handler() handles both of these cases.
-            return api_docs_permission_denied_handler(request)
-        elif schema and request.user and request.user.is_anonymous:
-            return _redirect_to_login(request)
-
-        return Response(schema)
 
 
 def _redirect_to_login(request):
