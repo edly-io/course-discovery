@@ -391,7 +391,7 @@ django-waffle==5.0.0
     #   edx-toggles
 django-webpack-loader==3.2.1
     # via -r requirements/test.txt
-djangorestframework==3.16.1
+djangorestframework==3.18.2
     # via
     #   -r requirements/test.txt
     #   django-config-models
