@@ -1300,7 +1300,7 @@ class CourseRunViewSetTests(SerializationMixin, ElasticsearchTestMixin, OAuth2Mi
         CourseRunFactory(title='non-cool title')
         restricted_run = CourseRunFactory(title='Some cool title', course__partner=self.partner)
         RestrictedCourseRunFactory(course_run=restricted_run, restriction_type='custom-b2c')
-        query = 'title:Some cool title'
+        query = 'title:"Some cool title"'
         url = '{root}?q={query}'.format(root=reverse('api:v1:course_run-list'), query=query)
         if include_restriction_param:
             url += '&include_restricted=custom-b2c,custom-b2b-enterprise'
@@ -1316,7 +1316,7 @@ class CourseRunViewSetTests(SerializationMixin, ElasticsearchTestMixin, OAuth2Mi
         """ Verify the endpoint returns a filtered list of courses """
         course_runs = CourseRunFactory.create_batch(3, title='Some random title', course__partner=self.partner)
         CourseRunFactory(title='non-matching name')
-        query = 'title:Some random title'
+        query = 'title:"Some random title"'
         url = '{root}?q={query}'.format(root=reverse('api:v1:course_run-list'), query=query)
 
         with self.assertNumQueries(26, threshold=3):

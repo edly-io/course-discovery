@@ -54,6 +54,7 @@ DATABASES = {
 }
 
 JWT_AUTH['JWT_SECRET_KEY'] = 'course-discovery-jwt-secret-key'
+JWT_AUTH['JWT_ISSUER'] = 'http://127.0.0.1:8000/oauth2'
 
 LOGGING['handlers']['local'] = {
     'class': 'logging.NullHandler',
