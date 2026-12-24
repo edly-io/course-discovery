@@ -796,7 +796,7 @@ pygments==2.19.2
     #   pytest
     #   rich
     #   sphinx
-pyjwt[crypto]==2.10.1
+pyjwt[crypto]==2.14.0
     # via
     #   -r requirements/test.txt
     #   drf-jwt

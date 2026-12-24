@@ -490,7 +490,7 @@ pycountry==24.6.1
     # via -r requirements/base.in
 pycparser==2.23
     # via cffi
-pyjwt[crypto]==2.10.1
+pyjwt[crypto]==2.14.0
     # via
     #   drf-jwt
     #   edx-auth-backends

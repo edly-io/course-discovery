@@ -699,7 +699,7 @@ pygments==2.19.2
     # via
     #   pytest
     #   rich
-pyjwt[crypto]==2.10.1
+pyjwt[crypto]==2.14.0
     # via
     #   -r requirements/base.txt
     #   drf-jwt
