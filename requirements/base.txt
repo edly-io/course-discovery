@@ -241,7 +241,7 @@ django-solo==2.4.0
     #   taxonomy-connector
 django-sortedm2m==4.0.0
     # via -r requirements/base.in
-django-stdimage==5.3.0
+django-stdimage==6.0.2
     # via
     #   -c requirements/constraints.txt
     #   -r requirements/base.in
@@ -455,7 +455,7 @@ packaging==25.0
     #   drf-yasg
     #   kombu
     #   snowflake-connector-python
-pillow==9.5.0
+pillow==13.0.0
     # via
     #   -c requirements/constraints.txt
     #   -r requirements/base.in
