@@ -131,7 +131,7 @@ class CoursesApiDataLoaderTests(DataLoaderTestMixin, TestCase):
                 'card_image_url': None,
                 'short_description_override': self.loader.clean_string(body['short_description']),
                 'video': self.loader.get_courserun_video(body),
-                'status': CourseRunStatus.Published,
+                'status': CourseRunStatus.Unpublished,
                 'pacing_type': self.loader.get_pacing_type(body),
                 'mobile_available': body['mobile_available'] or False,
             })

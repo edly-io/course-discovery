@@ -1085,7 +1085,7 @@ class CourseRunTests(OAuth2Mixin, TestCase):
         """ Verify the method returns a filtered queryset of course runs. """
         title = 'Some random title'
         course_runs = factories.CourseRunFactory.create_batch(3, title=title)
-        query = 'title:' + title
+        query = f'title:"{title}"'
         actual_sorted = sorted(
             SearchQuerySetWrapper(CourseRun.search(query), CourseRunFactory), key=lambda course_run: course_run.key
         )

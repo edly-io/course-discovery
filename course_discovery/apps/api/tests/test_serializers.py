@@ -1149,7 +1149,7 @@ class MinimalProgramSerializerTests(TestCase):
             'banner_image': image_field.to_representation(program.banner_image),
             'hidden': program.hidden,
             'courses': MinimalProgramCourseSerializer(
-                program.courses,
+                sorted(program.courses.all(), key=lambda course: course.title.casefold()),
                 many=True,
                 context={
                     'request': request,
@@ -2706,7 +2706,7 @@ class PersonSearchDocumentSerializerTest(ElasticsearchTestMixin, TestCase):
             'bio_language': person.bio_language,
             'content_type': 'person',
             'aggregation_key': 'person:' + str(person.uuid),
-            'profile_image_url': person.get_profile_image_url,
+            'profile_image_url': person.profile_image_url,
             'full_name': person.full_name,
             'organizations': [],
             'partner': person.partner.short_code,
