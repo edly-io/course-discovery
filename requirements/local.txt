@@ -455,7 +455,7 @@ edx-django-utils==8.0.1
     #   getsmarter-api-clients
     #   openedx-events
     #   taxonomy-connector
-edx-drf-extensions==10.6.0
+edx-drf-extensions==10.6.1
     # via -r requirements/test.txt
 edx-event-bus-kafka==6.1.0
     # via -r requirements/test.txt
